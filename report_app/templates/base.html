@@ -1,0 +1,77 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Gram Suraksha - Community Safety Reporting Platform">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Suraksha">
+    
+    <title>Gram Suraksha</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/icon-192.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/icon-192.png' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <script defer src="{% static 'js/main.js' %}"></script>
+</head>
+
+<body>
+
+{% if request.user.is_authenticated %}
+<div class="sidebar">
+    <div class="logo">🛡️ Gram Suraksha</div>
+    <nav>
+        {% if not request.user.userprofile.is_admin %}
+        <a href="/issues/">📋 My Issues</a>
+        <a href="/report/">➕ Report Issue</a>
+        {% endif %}
+        <a href="{% url 'profile' %}">👤 Profile</a>
+        {% if request.user.userprofile.is_admin %}
+        <a href="{% url 'admin_dashboard' %}">🛡️ Admin Panel</a>
+        {% endif %}
+        <a href="/change-password/">🔐 Change Password</a>
+        <a class="logout" href="{% url 'logout' %}">🚪 Logout</a>
+    </nav>
+</div>
+{% endif %}
+
+<main class="main-content fade-in">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('{% static "sw.js" %}')
+        .then(registration => {
+            console.log('✅ Service Worker registered:', registration);
+        })
+        .catch(error => {
+            console.log('❌ Service Worker registration failed:', error);
+        });
+}
+
+// Request notification permission
+if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission();
+}
+
+// Handle app installation
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    console.log('📱 App can be installed');
+});
+</script>
+
+</body>
+</html>

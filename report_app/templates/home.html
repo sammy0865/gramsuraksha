@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .welcome-banner {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 50px 30px;
+        border-radius: 20px;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    .welcome-banner h1 {
+        margin: 0;
+        font-size: 36px;
+        font-weight: 700;
+    }
+
+    .welcome-banner p {
+        margin: 10px 0 0 0;
+        font-size: 16px;
+        opacity: 0.9;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: 0.3s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    .stat-number {
+        font-size: 48px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 10px;
+    }
+
+    .stat-label {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 16px;
+    }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .action-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: 0.3s;
+        cursor: pointer;
+        text-decoration: none;
+        color: white;
+    }
+
+    .action-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .action-icon {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .action-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .action-desc {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .features-section {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 40px;
+    }
+
+    .features-section h2 {
+        color: white;
+        margin-top: 0;
+        margin-bottom: 30px;
+        font-size: 28px;
+    }
+
+    .feature-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .feature-item {
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 15px;
+        border-left: 4px solid #667eea;
+    }
+
+    .feature-item-icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .feature-item-title {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: white;
+    }
+
+    .feature-item-desc {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.5;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: linear-gradient(90deg, #00c6ff, #0072ff);
+        color: white;
+        padding: 15px 40px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+    }
+
+    .cta-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(0, 198, 255, 0.4);
+    }
+</style>
+
+<!-- Welcome Banner -->
+<div class="welcome-banner">
+    <h1>🛡️ Welcome to Gram Suraksha</h1>
+    <p>Help keep your village safe by reporting issues and tracking community progress</p>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_issues_count|default:0 }}</div>
+        <div class="stat-label">🌍 Community Issues</div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<h2 style="color: white; margin-bottom: 20px;">⚡ Quick Actions</h2>
+<div class="quick-actions">
+    <a href="{% url 'profile' %}" class="action-card">
+        <div class="action-icon">👤</div>
+        <div class="action-title">My Profile</div>
+        <div class="action-desc">Update your profile info</div>
+    </a>
+    {% if request.user.userprofile.is_admin %}
+    <a href="{% url 'admin_dashboard' %}" class="action-card">
+        <div class="action-icon">🛡️</div>
+        <div class="action-title">Admin Panel</div>
+        <div class="action-desc">Manage community issues</div>
+    </a>
+    {% endif %}
+</div>
+
+<!-- Features Section -->
+<div class="features-section">
+    <h2>✨ Key Features</h2>
+    <div class="feature-list">
+        <div class="feature-item">
+            <div class="feature-item-icon">🎯</div>
+            <div class="feature-item-title">Easy Reporting</div>
+            <div class="feature-item-desc">Report community issues with photos and location details in just a few taps.</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-item-icon">📊</div>
+            <div class="feature-item-title">Real-time Tracking</div>
+            <div class="feature-item-desc">Monitor the status of reported issues and see updates as they happen.</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-item-icon">🤖</div>
+            <div class="feature-item-title">AI Analysis</div>
+            <div class="feature-item-desc">Automatic issue categorization powered by machine learning.</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-item-icon">🌍</div>
+            <div class="feature-item-title">Location Mapping</div>
+            <div class="feature-item-desc">View all community issues on an interactive heatmap.</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-item-icon">⭐</div>
+            <div class="feature-item-title">Reward Points</div>
+            <div class="feature-item-desc">Earn points for active participation and issue resolution.</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-item-icon">📱</div>
+            <div class="feature-item-title">Offline Mode</div>
+            <div class="feature-item-desc">Access the app and report issues even without internet connection.</div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div style="text-align: center; padding: 40px; background: rgba(102, 126, 234, 0.15); border-radius: 20px;">
+    <h3 style="color: white; margin-top: 0;">Help Your Community</h3>
+    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 20px;">Track community progress and make a difference together!</p>
+</div>
+
+{% endblock %}

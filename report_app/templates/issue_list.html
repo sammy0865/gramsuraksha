@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>📊 My Issues Dashboard</h2>
+
+<div class="card">
+    ⭐ Reward Points: <b>{{ request.user.userprofile.points }}</b>
+</div>
+
+<div class="issue-grid">
+    {% for issue in issues %}
+    <div class="card issue-card">
+        <img src="{{ issue.image.url }}" alt="{{ issue.category }}">
+        <h3>{{ issue.category|title }}</h3>
+        
+        {% if issue.status == 'pending' %}
+            <span class="badge pending">⏳ Pending</span>
+        {% elif issue.status == 'in_progress' %}
+            <span class="badge pending">🔄 In Progress</span>
+        {% else %}
+            <span class="badge completed">✓ Completed</span>
+        {% endif %}
+        
+        {% if issue.category|lower == 'accident' or issue.category|lower == 'crime' %}
+            <span class="badge high">⚠️ High Priority</span>
+        {% endif %}
+        
+        <p>{{ issue.description|truncatewords:15 }}</p>
+        <small>🤖 AI Insight: {{ issue.category }} issue at {{ issue.location }}</small>
+        <a href="/issues/{{ issue.id }}/" style="text-decoration: none;">
+            <button>View Timeline</button>
+        </a>
+    </div>
+    {% empty %}
+    <div class="card" style="grid-column: 1/-1; text-align: center;">
+        <h3>📭 No Issues Found</h3>
+        <p>You haven't reported any issues yet.</p>
+        <a href="/report/" style="text-decoration: none;">
+            <button>Report an Issue</button>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

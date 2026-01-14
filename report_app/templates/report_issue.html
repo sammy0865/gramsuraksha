@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load form_tags %}
+{% block content %}
+
+<h2>📝 Report Issue</h2>
+
+<div class="card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <label><strong>Issue Category</strong></label>
+        {{ form.category|add_class:"form-control" }}
+
+        <label><strong>Description</strong></label>
+        {{ form.description|add_class:"form-control" }}
+
+        <label><strong>Upload Image</strong></label>
+        {{ form.image }}
+
+        <label><strong>📍 Location</strong></label>
+        {{ form.location|add_class:"form-control" }}
+
+        <button type="submit">Submit Issue</button>
+    </form>
+</div>
+
+{% endblock %}
